@@ -6,4 +6,6 @@ The basic steps:
 
 1. Create a resource pack to store everything in. (And ensure it's loaded - there's a lot more tutorials out there).
 2. Create a config json file similar to one of them listed [here](https://github.com/AlexIIL/CustomLoadingScreen/tree/1.4.x/src/main/resources/assets/customloadingscreen/sample/config) in `assets/customloadingscreen/config/<name>.json`
-3. Reference that in the main config file (either add "\<name\>" to `random_configs` or change `screen_config` to "\<name\>" in `config/customloadingscreen.cfg` 
+3. Reference that in the main config file (either add "\<name\>" to `random_configs` or change `screen_config` to "\<name\>" in `config/customloadingscreen.cfg`
+
+(The rest of the wiki still needs to be  written unfortunately :/ )
