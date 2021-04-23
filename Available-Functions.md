@@ -1,4 +1,4 @@
-Functions are only usable in minecraft 1.12.2, for CLS 1.4.x.
+Functions are only usable in minecraft 1.12.2, for CLS 1.4.x and CLS 1.5.x.
 
 To view a list of all available functions you can replace a function with an invalid function call - something like `help_me_sdafkhgsdjkfgasjgdkg()`. This will print out a list of every available function to the log file.
 
