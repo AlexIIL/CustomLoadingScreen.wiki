@@ -58,24 +58,24 @@ All renders (except for panoramas) use the following fields:
 
 * "position": an object, with 4 fields: "x", "y", "width", and "height". (text doesn't use "width" or "height", as that is calculated when rendering the text).
 * "position\_type": 2-part string, separated by an underscore "\_"
-    * The first element may be "top", "center", or "bottom", and affects the "y" component".
-    * The second element may be "left", "center", or "right", and affects the "x" component.
-    * If both are "center", then you should just use "center", rather than "center_center"
+    * The first element may be "TOP", "CENTER", or "BOTTOM", and affects the "y" component".
+    * The second element may be "LEFT", "CENTER", or "RIGHT", and affects the "x" component.
+    * If both are "center", then you should just use "CENTER", rather than "CENTER\_CENTER"
 * "offset\_pos": uses the same options as "position\_type".
 
 These are used to translate the render itself. This is accomplished by using a "Translate" instruction based on the screen width and height (for "position\_type"), and the element width and height (for "offset\_pos")
 
-* "top" and "left" do not affect the components at all.
-* "center" applies:
+* "TOP" and "LEFT" do not affect the components at all.
+* "CENTER" applies:
     * for "position\_type": "( screen\_width ) / 2 + ( value )"
     * for "offset\_pos": "-( elem\_width )/2"
-* "bottom" and "right" apply:
+* "BOTTOM" and "RIGHT" apply:
     * for "position\_type": "( screen\_width ) + ( value ) "
     * for "offset\_pos": "- (elem\_width )"
 
 *(For "y", CLS uses "height" instead of "width")*
 
-Generally if you want an element to be aligned to a particaulr side then you should use the same value for both. However if you wanted several rows of text to be on the right side, but aligned together on the left, then you would use a "position\_type" of "center\_right" but an "offset\_pos" of "top\_left".
+Generally if you want an element to be aligned to a particaulr side then you should use the same value for both. However if you wanted several rows of text to be on the right side, but aligned together on the left, then you would use a "position\_type" of "CENTER\_RIGHT" but an "offset\_pos" of "TOP\_LEFT".
 
 ## Text
 
