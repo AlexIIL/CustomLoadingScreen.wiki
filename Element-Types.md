@@ -1,5 +1,9 @@
 Element Types, for 1.12.2:
 
+# Resource Locations
+
+Minecraft uses "Resource Locations" to identify files. These are in the form "&lt;namespace&gt;:&lt;path&gt;", and load from the path "assets/&lt;namespace&gt;/&lt;path&gt;". If the name is ommitted then it usually defaults to "minecraft", except for references, which default to "customloadingscreen"
+
 # References
 
 A few of the fields may be references rather than their actual objects.
@@ -22,9 +26,126 @@ A json object, where all of these fields must be present:
 Plus any of these optional fields:
 
 * "parent": a string, pointing to a Config. Fields in the parent will be added before any fields in the existing array.
-* "variables": An array of Variable
-* "constants": An array of Constant
-* "functions": an array of Function
+* "variables": An object of Variable
+* "constants": An object of Constant
+* "functions": an object of Function
 
-# 
+# RenderingPart
+
+Rendering parts are json objects, which may have any of the following fields:
+
+* "parent": a string, pointing to a RenderingPart. Fields in the parent will be used if they aren't declared here.
+* "image": a Render (or references to them)
+* "should_render": an expression, which is evaluated every frame to see if this RenderingPart should display. Defaults to "true".
+* "instructions": An array of Instruction (or references to them).
+
+NOTE: Unlike every other type in CLS you can reference "Render"s directly - you don't have to create a RenderingPart json if you don't need any of it's functionality. This doesn't apply if you define a RenderingPart in the config json file though.
+
+# Render
+
+Renders are the most important part of CLS: they actually define renders. The first field should be "parent", and it picks what the render should actually be. Alternatively this can reference a Render, which will determine the type instead.
+
+There are the following types:
+
+* "builtin/text" (Text)
+* "builtin/image" (Image)
+* "builtin/slideshow" (Slideshow)
+* "builtin/panorama" (Panorama)
+
+## Shared fields.
+
+All renders (except for panoramas) use the following fields:
+
+* "position": an object, with 4 fields: "x", "y", "width", and "height". (text doesn't use "width" or "height", as that is calculated when rendering the text).
+* "position\_type": 2-part string, separated by an underscore "\_"
+    * The first element may be "top", "center", or "bottom", and affects the "y" component".
+    * The second element may be "left", "center", or "right", and affects the "x" component.
+    * If both are "center", then you should just use "center", rather than "center_center"
+* "offset\_pos": uses the same options as "position\_type".
+
+These are used to translate the render itself. This is accomplished by using a "Translate" instruction based on the screen width and height (for "position\_type"), and the element width and height (for "offset\_pos")
+
+* "top" and "left" do not affect the components at all.
+* "center" applies:
+    * for "position\_type": "( screen\_width ) / 2 + ( value )"
+    * for "offset\_pos": "-( elem\_width )/2"
+* "bottom" and "right" apply:
+    * for "position\_type": "( screen\_width ) + ( value ) "
+    * for "offset\_pos": "- (elem\_width )"
+
+*(For "y", CLS uses "height" instead of "width")*
+
+Generally if you want an element to be aligned to a particaulr side then you should use the same value for both. However if you wanted several rows of text to be on the right side, but aligned together on the left, then you would use a "position\_type" of "center\_right" but an "offset\_pos" of "top\_left".
+
+## Text
+
+These have the following fields:
+
+* 
+
+## Image
+
+## Slideshow
+
+## Panorama
+
+
+# Constant and Variable
+
+Constants and variables are declared in a very similar manor, however constants are parsed and loaded before functions, and variables are loaded afterwards.
+
+Both are specified in two strings, the first being the name, and the second being the value. The name must not contain spaces. The value is parsed as an expression, which is then evaludated exactly once for constants, and once per frame for variables.
+
+You can change a variable declaration to a constant by prefixing the name with either "constant " or "const", and you can change a constant declaration to a variable by prefixing it with "variable ".
+
+For example the sample config "[slideshow](https://github.com/AlexIIL/CustomLoadingScreen/blob/1.4.x/src/main/resources/assets/customloadingscreen/sample/config/slideshow.json)" has the following consatnt block:
+
+```json
+"constants": {
+    "image_interval": 3.0,
+    "transition_duration": 0.5,
+    "tip_interval": 8.0,
+    "random_slide_order": false,
+
+    "tip_seed": "generate_seed()",
+    "slideshow_seed": "generate_seed()"
+}
+```
+
+# Function
+
+Functions are declared in two parts: the name&args, and the value.
+
+The name and arguments should be in the following form: "name(argType1 argName1, argType2 argName2)".
+Arguments are availible to use as variables in the expression. For more information on both availible argument types and expressions please go here (todo: add link and write page)
+
+For example the sample config "[slideshow](https://github.com/AlexIIL/CustomLoadingScreen/blob/1.4.x/src/main/resources/assets/customloadingscreen/sample/config/slideshow.json)" has the following functions block:
+
+```json
+"functions": {
+    "slideshow_frame_inner(float timeSub)": "floor((time - timeSub) / image_interval)",
+    "slideshow_frame(float timeSub, int count)": "random_slide_order ? ( random_int( slideshow_seed, slideshow_frame_inner(timeSub), count ) ) : slideshow_frame_inner(timeSub)"
+},
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
