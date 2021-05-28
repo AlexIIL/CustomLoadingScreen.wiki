@@ -60,7 +60,8 @@ All renders (except for panoramas) use the following fields:
 * "position\_type": 2-part string, separated by an underscore "\_"
     * The first element may be "TOP", "CENTER", or "BOTTOM", and affects the "y" component".
     * The second element may be "LEFT", "CENTER", or "RIGHT", and affects the "x" component.
-    * If both are "center", then you should just use "CENTER", rather than "CENTER\_CENTER"
+    * If both are "CENTER", then you should just use "CENTER", rather than "CENTER\_CENTER"
+    * Note that these *must* be uppercase at the moment.
 * "offset\_pos": uses the same options as "position\_type".
 
 These are used to translate the render itself. This is accomplished by using a "Translate" instruction based on the screen width and height (for "position\_type"), and the element width and height (for "offset\_pos")
