@@ -64,28 +64,28 @@ There are the following types:
 
 All renders (except for panoramas) use the following fields:
 
-* `colour`: An expression, which should result in an (integer) colour in the form `0xAA\_RR\_GG\_BB` (in hexidecimal notation)
+* `colour`: An expression, which should result in an (integer) colour in the form `0xAA_RR_GG_BB` (in hexidecimal notation)
 * `position`: an object, with 4 fields: `x`, `y`, `width`, and `height`. (text doesn't use `width` or `height`, as that is calculated when rendering the text).
-* `position\_type`: 2-part string, separated by an underscore `\_`
+* `position_type`: 2-part string, separated by an underscore `_`
     * The first element may be `TOP`, `CENTER`, or `BOTTOM`, and affects the `y` component`.
     * The second element may be `LEFT`, `CENTER`, or `RIGHT`, and affects the `x` component.
-    * If both are `CENTER`, then you should just use `CENTER`, rather than `CENTER\_CENTER`
+    * If both are `CENTER`, then you should just use `CENTER`, rather than `CENTER_CENTER`
     * Note that these *must* be uppercase at the moment.
-* `offset\_pos`: uses the same options as `position\_type`.
+* `offset_pos`: uses the same options as `position_type`.
 
-These are used to translate the render itself. This is accomplished by using a `Translate` instruction based on the screen width and height (for `position\_type`), and the element width and height (for `offset\_pos`)
+These are used to translate the render itself. This is accomplished by using a `Translate` instruction based on the screen width and height (for `position_type`), and the element width and height (for `offset_pos`)
 
 * `TOP` and `LEFT` do not affect the components at all.
 * `CENTER` applies:
-    * for `position\_type`: `( screen\_width ) / 2 + ( value )`
-    * for `offset\_pos`: `-( elem\_width )/2`
+    * for `position_type`: `( screen_width ) / 2 + ( value )`
+    * for `offset_pos`: `-( elem_width )/2`
 * `BOTTOM` and `RIGHT` apply:
-    * for `position\_type`: `( screen\_width ) + ( value ) `
-    * for `offset\_pos`: `- (elem\_width )`
+    * for `position_type`: `( screen_width ) + ( value ) `
+    * for `offset_pos`: `- (elem_width )`
 
 *(For `y`, CLS uses `height` instead of `width`)*
 
-Generally if you want an element to be aligned to a particaulr side then you should use the same value for both. However if you wanted several rows of text to be on the right side, but aligned together on the left, then you would use a `position\_type` of `CENTER\_RIGHT` but an `offset\_pos` of `TOP\_LEFT`.
+Generally if you want an element to be aligned to a particaulr side then you should use the same value for both. However if you wanted several rows of text to be on the right side, but aligned together on the left, then you would use a `position_type` of `CENTER_RIGHT` but an `offset_pos` of `TOP_LEFT`.
 
 ## Render-Text
 
@@ -102,7 +102,7 @@ These have the following fields:
     * This is an object with the following fields: `x`, `y`, `width`, `height`.
     * All fields wrap around below 0 and above 1, where 0 refers to the top left of the texture and 1 refers to the bottom right of the texture.
 * `frame`: If the image is animated then this is allows CLS to switch between them. Defaults to `time` (at least right now, future versions might default to playing the gif at 1x speed rather than 1 frame per second).
-* `loop`: If true then the real frame will be `frame % frame\_count`, and if false then the real frame will be `max(0, min(frame\_count, frame))`
+* `loop`: If true then the real frame will be `frame % frame_count`, and if false then the real frame will be `max(0, min(frame_count, frame))`
 
 
 ## Render-Slideshow
@@ -116,7 +116,7 @@ This inherits all of the fields in Image except for `loop`.
 
 This displays a panorama similar to the one seen in the main menu,
 
-* `image`: The images to load. If this contains `\_x` then it will be replaced with [ `\_0`, `\_1`, `\_2`, `\_3`, `\_4`, and `\_5` ] for the six sides of a cube. This mirrors vanilla's main menu format.
+* `image`: The images to load. If this contains `_x` then it will be replaced with [ `_0`, `_1`, `_2`, `_3`, `_4`, and `_5` ] for the six sides of a cube. This mirrors vanilla's main menu format.
 * `angle`: The angle to rotate the panorama by, in degrees. This defaults to `time * 40`.
 
 
