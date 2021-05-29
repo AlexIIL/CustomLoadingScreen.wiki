@@ -15,6 +15,14 @@ These should be strings (such as `config/test/image_background`) rather than the
     * If the reference is to a config then it's type is ommitted.
 * Otherwise it will be changed to `<namespace>:<type>/<path>.json`
 
+The `<type>` will be mapped slightly differently than the names used here, instead:
+
+* `Config` uses `config`
+* `RenderingPart` uses `imagemeta`
+* `Render` uses `image`
+* `Instruction` uses `instruction`
+* `Factory` uses `factory`
+
 # Config
 
 A json object, where all of these fields must be present:
@@ -52,7 +60,7 @@ There are the following types:
 * `builtin/slideshow` (Slideshow)
 * `builtin/panorama` (Panorama)
 
-## Shared fields.
+## Render-Shared fields.
 
 All renders (except for panoramas) use the following fields:
 
@@ -79,7 +87,7 @@ These are used to translate the render itself. This is accomplished by using a `
 
 Generally if you want an element to be aligned to a particaulr side then you should use the same value for both. However if you wanted several rows of text to be on the right side, but aligned together on the left, then you would use a `position\_type` of `CENTER\_RIGHT` but an `offset\_pos` of `TOP\_LEFT`.
 
-## Text
+## Render-Text
 
 These have the following fields:
 
@@ -87,7 +95,7 @@ These have the following fields:
 * `scale`: The scale to display the text at. Integer values are recommended, but you can use decimals if you need to. Defaults to `1`.
 * `image`: The font texture to use to display the text. Defaults to `minecraft:textures/font/ascii.png`.
 
-## Image
+## Render-Image
 
 * `image`: The image to load. Can be a GIF rather than a still image.
 * `texture`: The area to take from the source image:
@@ -97,14 +105,14 @@ These have the following fields:
 * `loop`: If true then the real frame will be `frame % frame\_count`, and if false then the real frame will be `max(0, min(frame\_count, frame))`
 
 
-## Slideshow
+## Render-Slideshow
 
 This inherits all of the fields in Image except for `loop`.
 
 * `image`: The images to load. Every `#` in this will be replaced with the slideshow index, from 0 up to 999. 1.5.1 and later stops loading slideshow images whenever one of them is missing. (Except for 0, which is skipped if it is missing).
 * `frame`: This is redefined to be the slideshow index, rather than the animation index in the gif. (slieshow doesn't support gifs at the moment).
 
-## Panorama
+## Render-Panorama
 
 This displays a panorama similar to the one seen in the main menu,
 
@@ -121,17 +129,17 @@ These are optional "instructions" that you can attach to a `Render` in order to 
 * `builtin/rotate` (Rotate)
 * `builtin/colour` (Colour) - mostly unnecessary.
 
-## Translate
+## Instruction-Translate
 
 This has 2 require fields (`x` and `y`) and one optional field (`z`).
 Each field offsets the relevant component of the main Render by the specified number of pixels (although you can use decimals)
 
-## Scale
+## Instruction-Scale
 
 Like Translate, `x` and `y` are required, and `z` is optional.
 This multiplies the size of the relevant component of the main Render by the given amount.
 
-## Rotate
+## Instruction-Rotate
 
 This has 1 mandatory field:
 
@@ -141,9 +149,26 @@ And 3 optional fields: `x`, `y`, and `z`. All of them default to 0.
 
 These are interpreted as multipliers for angle. To rotate a 2d object on screen you should set `z` to `1`, and then use the `angle` field to actually rotate.
 
-## Colour
+## Instruction-Colour
 
 This is a mostly-internal instruction: you can't use this to override the colour already specified in a Render, so there's no reason to use this yet. (Even if colour is not specified by the render, this still doesn't do anythng).
+
+# Factory
+
+Currently there's only 1 builtin type: `builtin/change` (Change). As such the `parent` must be set to this, or a factory that extends it.
+
+## Factory-Change
+
+This has the following optional fields:
+
+* `change`: The value to check for changes.
+* `to_create`: Either an array of, or a single, RenderingPart.
+* `should_destroy`: An expression which is evaluated per-element per-frame, which indicates wheteher that element should be removed or not.
+* `kept_variables`: An array of Variable which each element will keep a unique copy of when it is created.
+* `variables`: An arry of Variable which are shared between all factory elements.
+
+
+! TODO: DOCUMENT THIS !
 
 # Constant and Variable
 
