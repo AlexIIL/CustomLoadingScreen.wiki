@@ -56,6 +56,7 @@ There are the following types:
 
 All renders (except for panoramas) use the following fields:
 
+* "colour": An expression, which should result in an (integer) colour in the form "0xAA\_RR\_GG\_BB" (in hexidecimal notation)
 * "position": an object, with 4 fields: "x", "y", "width", and "height". (text doesn't use "width" or "height", as that is calculated when rendering the text).
 * "position\_type": 2-part string, separated by an underscore "\_"
     * The first element may be "TOP", "CENTER", or "BOTTOM", and affects the "y" component".
@@ -82,13 +83,33 @@ Generally if you want an element to be aligned to a particaulr side then you sho
 
 These have the following fields:
 
-* 
+* "text": An expression for the actual text to display
+* "scale": The scale to display the text at. Integer values are recommended, but you can use decimals if you need to. Defaults to "1".
+* "image": The font texture to use to display the text. Defaults to "minecraft:textures/font/ascii.png".
 
 ## Image
 
+* "image": The image to load. Can be a GIF rather than a still image.
+* "texture": The area to take from the source image:
+    * This is an object with the following fields: "x", "y", "width", "height".
+    * All fields wrap around below 0 and above 1, where 0 refers to the top left of the texture and 1 refers to the bottom right of the texture.
+* "frame": If the image is animated then this is allows CLS to switch between them. Defaults to "time" (at least right now, future versions might default to playing the gif at 1x speed rather than 1 frame per second).
+* "loop": If true then the real frame will be "frame % frame\_count", and if false then the real frame will be "max(0, min(frame\_count, frame))"
+
+
 ## Slideshow
 
+This inherits all of the fields in Image except for "loop".
+
+* "image": The images to load. Every "#" in this will be replaced with the slideshow index, from 0 up to 999. 1.5.1 and later stops loading slideshow images whenever one of them is missing. (Except for 0, which is skipped if it is missing).
+* "frame": This is redefined to be the slideshow index, rather than the animation index in the gif. (slieshow doesn't support gifs at the moment).
+
 ## Panorama
+
+This displays a panorama similar to the one seen in the main menu,
+
+* "image": The images to load. If this contains "\_x" then it will be replaced with [ "\_0", "\_1", "\_2", "\_3", "\_4", and "\_5" ] for the six sides of a cube. This mirrors vanilla's main menu format.
+* "angle": The angle to rotate the panorama by, in degrees. This defaults to "time * 40".
 
 
 # Constant and Variable
@@ -128,25 +149,4 @@ For example the sample config "[slideshow](https://github.com/AlexIIL/CustomLoad
     "slideshow_frame(float timeSub, int count)": "random_slide_order ? ( random_int( slideshow_seed, slideshow_frame_inner(timeSub), count ) ) : slideshow_frame_inner(timeSub)"
 },
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
