@@ -2,7 +2,7 @@ Element Types, for 1.12.2:
 
 # Resource Locations
 
-Minecraft uses "Resource Locations" to identify files. These are in the form `&lt;namespace&gt;:&lt;path&gt;`, and load from the path `assets/&lt;namespace&gt;/&lt;path&gt;`. If the name is ommitted then it usually defaults to `minecraft`, except for references, which default to `customloadingscreen`
+Minecraft uses "Resource Locations" to identify files. These are in the form `<namespace>:<path>`, and load from the path `assets/<namespace>/<path>`. If the name is ommitted then it usually defaults to `minecraft`, except for references, which default to `customloadingscreen`
 
 # References
 
@@ -10,10 +10,10 @@ A few of the fields may be references rather than their actual objects.
 These should be strings (such as `config/test/image_background`) rather than their objects. CLS automatically modifies references in the following ways:
 
 * If a reference doesn't start with a namespace then it uses `customloadingscreen` as it's default namespace instead of `minecraft`.
-* If a reference starts with `sample/`, then it is changed to `&lt;namespace&gt;:sample/&lt;type&gt;/&lt;path&gt;.json`
-* If a reference starts with `config/` then it loads from `&lt;minecraft-directory&gt;/config/customloadingscreen/&lt;type&gt;/&lt;path&gt;.json` rather than looking through resource packs.
+* If a reference starts with `sample/`, then it is changed to `<namespace>:sample/<type>/<path>.json`
+* If a reference starts with `config/` then it loads from `<minecraft-directory>/config/customloadingscreen/<type>/<path>.json` rather than looking through resource packs.
     * If the reference is to a config then it's type is ommitted.
-* Otherwise it will be changed to `&lt;namespace&gt;:&lt;type&gt;/&lt;path&gt;.json`
+* Otherwise it will be changed to `<namespace>:<type>/<path>.json`
 
 # Config
 
