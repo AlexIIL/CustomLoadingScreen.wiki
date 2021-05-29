@@ -21,7 +21,7 @@ A json object, where all of these fields must be present:
 
 * `renders`: an array of RenderingPart (or references to them)
 * `factories`: an array of Factory (or references to them)
-* `actions`: An empty array. (Actions haven't been implemented yet).
+* `actions`: An empty array. (Actions haven't been implemented yet, but for some unknown reason CLS still needs them).
 
 Plus any of these optional fields:
 
@@ -111,6 +111,39 @@ This displays a panorama similar to the one seen in the main menu,
 * `image`: The images to load. If this contains `\_x` then it will be replaced with [ `\_0`, `\_1`, `\_2`, `\_3`, `\_4`, and `\_5` ] for the six sides of a cube. This mirrors vanilla's main menu format.
 * `angle`: The angle to rotate the panorama by, in degrees. This defaults to `time * 40`.
 
+
+# Instruction
+
+These are optional "instructions" that you can attach to a `Render` in order to change it's functionality. Like renders, there are several built-in types that all instructions must have as their parent:
+
+* `builtin/translate` (Translate)
+* `builtin/scale` (Scale)
+* `builtin/rotate` (Rotate)
+* `builtin/colour` (Colour) - mostly unnecessary.
+
+## Translate
+
+This has 2 require fields (`x` and `y`) and one optional field (`z`).
+Each field offsets the relevant component of the main Render by the specified number of pixels (although you can use decimals)
+
+## Scale
+
+Like Translate, `x` and `y` are required, and `z` is optional.
+This multiplies the size of the relevant component of the main Render by the given amount.
+
+## Rotate
+
+This has 1 mandatory field:
+
+* `angle`: Indicates the angle to rotate by.
+
+And 3 optional fields: `x`, `y`, and `z`. All of them default to 0.
+
+These are interpreted as multipliers for angle. To rotate a 2d object on screen you should set `z` to `1`, and then use the `angle` field to actually rotate.
+
+## Colour
+
+This is a mostly-internal instruction: you can't use this to override the colour already specified in a Render, so there's no reason to use this yet. (Even if colour is not specified by the render, this still doesn't do anythng).
 
 # Constant and Variable
 
