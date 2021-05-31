@@ -8,6 +8,13 @@ To view a list of all available functions you can replace a function with an inv
 * `sub_status`: A variable that holds the current sub-status - which might be "minecraft:textures/blocks/oak_planks", "BuildCraft Core", etc.
 * `percentage`: A variable that holds the current percentage progress, between 0.0 and 1.0 (although due to bugs it can go above 1 occasionally).
 
+# Tips
+
+* `tip()`: A function that returns the first tip.
+* `tip_count()`: A function that returns the number of tips loaded.
+* `has_tips()`: A function that returns true if `tip_count()` is greater than 0, false otherwise.
+* `tip(int index)`: A function that returns the tip with the given index.
+
 # Misc
 
 * `screen_width`: A variable that holds the width of the displayed window (that CLS can render in), in pixels.
