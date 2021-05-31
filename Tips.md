@@ -11,7 +11,7 @@ It is generally recommend to use the randomness functions (along with `time`) to
     "constants": {
         "tip_interval": 8.0,
         "tip_seed": "generate_seed()",
-    }
+    },
     "variables": {
         "tip_text": "(has_tips() & tip_interval > 0) ? tip(random_int(tip_seed, floor(time / tip_interval), tip_count())) : ''"
     }
@@ -19,5 +19,4 @@ It is generally recommend to use the randomness functions (along with `time`) to
 ```
 
 and then use the variable "tip_text" in text renders.
-
 
