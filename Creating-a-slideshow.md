@@ -1,4 +1,4 @@
-This is for [Custom Loading Screen 1.5.1 for 1.12.2](https://www.curseforge.com/minecraft/mc-mods/better-loading-screen/files/3235316), rather than any other version.
+This is for [Custom Loading Screen 1.5.5 for 1.12.2](https://www.curseforge.com/minecraft/mc-mods/better-loading-screen/files/3337214), rather than any older version.
 
 1. In `config/customloadingscreen.cfg` Change `S:screen_config` to `S:screen_config=config/slideshow`
 2. Create a folder `config/customloadingscreen/`
