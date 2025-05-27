@@ -4,6 +4,8 @@ Element Types, for 1.12.2:
 
 Minecraft uses "Resource Locations" to identify files. These are in the form `<namespace>:<path>`, and load from the path `assets/<namespace>/<path>`. If the name is ommitted then it usually defaults to `minecraft`, except for references, which default to `customloadingscreen`
 
+CustomLoadingScreen special cases the `config` namespace to point to `<minecraft>/config/customloadingscreen` - so you can easily add files without creating a proper resource pack.
+
 # References
 
 A few of the fields may be references rather than their actual objects.
